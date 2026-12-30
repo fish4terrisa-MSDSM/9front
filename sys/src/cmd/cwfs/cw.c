@@ -2169,7 +2169,7 @@ cmd_cwcmd(int argc, char *argv[])
 {
 	Device *dev;
 	char *arg;
-	char str[28];
+	char str[NAMELEN];
 	Off s1, s2, a, b, n;
 	Cw *cw;
 
