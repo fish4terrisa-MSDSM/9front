@@ -704,6 +704,8 @@ formatinit(void)
 	fmtinstall('T', Tfmt);	/* print times */
 //	fmtinstall('E', eipfmt);	/* print ether addresses */
 	fmtinstall('I', eipfmt);	/* print ip addresses */
+
+	fmtinstall('F', fcallfmt);	/* print 9p message */
 }
 
 void

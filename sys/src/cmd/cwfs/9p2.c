@@ -149,7 +149,7 @@ mkqidcmp(Qid* qid, Dentry *d)
 int
 version(Chan* chan, Fcall* f, Fcall* r)
 {
-	if(chan->protocol != nil || f->msize < 256)
+	if(chan->protocol != nil || f->msize < MINDAT+IOHDRSZ)
 		return Eversion;
 
 	if(f->msize < MAXDAT+IOHDRSZ)
@@ -1808,12 +1808,6 @@ serve9p2(Msgbuf* mb)
 	Msgbuf *data, *rmb;
 	char ename[64];
 	int error, n, type;
-	static int once;
-
-	if(once == 0){
-		fmtinstall('F', fcallfmt);
-		once = 1;
-	}
 
 	/*
 	 * 0 return means i don't understand this message,
@@ -1831,6 +1825,11 @@ serve9p2(Msgbuf* mb)
 	chan = mb->chan;
 	if(CHAT(chan))
 		fprint(2, "9p2: f %F\n", &f);
+
+	/* must negotiate iounit first (using Tversion) */
+	if(chan->msize == 0 && type != Tversion)
+		return 0;
+
 	r.type = type+1;
 	r.tag = f.tag;
 	error = 0;

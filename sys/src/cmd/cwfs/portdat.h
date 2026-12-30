@@ -20,9 +20,13 @@ typedef vlong	Devsize;	/* in bytes */
 #define	HOWMANY(x, y)	(((x)+((y)-1)) / (y))
 #define ROUNDUP(x, y)	(HOWMANY((x), (y)) * (y))
 
-/* constants that don't affect disk layout */
 enum {
-	MAXDAT		= IOUNIT,	/* max allowable data message */
+	/* max allowable data message */
+	MAXDAT		= IOUNIT,
+
+	/* min required stat size (depends on disk layout) */
+	MINDAT		= STATFIXLEN + 4*NAMELEN,
+
 	MB		= 1024*1024,
 };
 
